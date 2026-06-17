@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomía del Mal Uso de la IA en el Aula (Guía Completa)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-8 flex items-center justify-center font-sans">
+
+    <div class="max-w-5xl w-full bg-slate-800 rounded-2xl shadow-2xl overflow-hidden border border-slate-700 flex flex-col md:flex-row">
+        
+        <!-- Sidebar de Selección -->
+        <div class="w-full md:w-1/3 bg-slate-850 p-6 border-b md:border-b-0 md:border-r border-slate-700 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center space-x-2 text-indigo-400 font-bold tracking-wider text-xs uppercase mb-1">
+                    <span>Herramienta Docente</span>
+                </div>
+                <h2 class="text-2xl font-black text-white mb-2 tracking-tight">Anatomía del Mal Uso de la IA</h2>
+                <p class="text-sm text-slate-400 mb-6">Identifica los 8 perfiles de error y barreras cognitivas que sufre el alumnado, junto con soluciones de intervención directa.</p>
+                
+                <label for="perfilSelect" class="block text-xs font-bold text-slate-300 uppercase tracking-wide mb-2">Selecciona un Perfil de Error:</label>
+                <select id="perfilSelect" class="w-full p-3 border border-slate-600 rounded-xl bg-slate-900 text-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-sm transition-all cursor-pointer mb-4" onchange="updateWidget()">
+                    <optgroup label="Bloques Iniciales (Falta de Criterio)">
+                        <option value="buscador">1. El Prompt de Buscador</option>
+                        <option value="creyente">2. El Creyente Ciego</option>
+                        <option value="saturado">3. El Saturado Cognitivo</option>
+                    </optgroup>
+                    <optgroup label="Bloques de Proceso (Atajos y Pérdidas)">
+                        <option value="copia">4. El Copia-Pega Avanzado</option>
+                        <option value="competencia">5. La Ilusión de Competencia</option>
+                        <option value="progreso">6. El Espejismo del Progreso</option>
+                        <option value="estilo">7. La Homogeneización Estilística</option>
+                        <option value="complacencia">8. El Sesgo de Complacencia</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Panel de Indicadores Rápidos -->
+            <div class="space-y-4 border-t border-slate-700/60 pt-4 mt-4 md:mt-0">
+                <div>
+                    <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                        <span>Frustración del Alumno</span>
+                        <span id="lblFrustracion" class="text-slate-200">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2">
+                        <div id="barFrustracion" class="h-2 rounded-full transition-all duration-500 bg-indigo-500"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                        <span>Pérdida de Aprendizaje</span>
+                        <span id="lblRiesgo" class="text-slate-200">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2">
+                        <div id="barRiesgo" class="h-2 rounded-full transition-all duration-500 bg-indigo-500"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de Contenido Detallado -->
+        <div class="w-full md:w-2/3 p-6 md:p-8 flex flex-col justify-between bg-slate-800/50">
+            <div class="space-y-6">
+                <!-- Título del Perfil Activo -->
+                <div>
+                    <span id="badgeCategoria" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-slate-300 uppercase tracking-wide mb-2">Categoría</span>
+                    <h3 id="txtTitulo" class="text-2xl font-bold text-white tracking-tight">Título del Perfil</h3>
+                </div>
+
+                <!-- Bloques Informativos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-indigo-950/40 p-4 rounded-xl border border-indigo-900/40 flex flex-col">
+                        <div class="flex items-center space-x-2 text-indigo-400 font-bold text-xs uppercase tracking-wider mb-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            <span>¿Qué hace el alumno? (Acción)</span>
+                        </div>
+                        <p id="txtAccion" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-rose-950/40 p-4 rounded-xl border border-rose-900/40 flex flex-col">
+                        <div class="flex items-center space-x-2 text-rose-400 font-bold text-xs uppercase tracking-wider mb-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <span>¿Dónde se frustra? (Bloqueo)</span>
+                        </div>
+                        <p id="txtBloqueo" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Estrategia Destacada -->
+                <div class="bg-emerald-950/50 p-5 rounded-xl border border-emerald-900/60">
+                    <div class="flex items-center space-x-2 text-emerald-400 font-bold text-xs uppercase tracking-wider mb-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        <span>Estrategia de Intervención (Hack para el Aula)</span>
+                    </div>
+                    <p id="txtHack" class="text-sm text-slate-200 font-medium leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Footer Informativo -->
+            <div class="text-center text-xs text-slate-500 border-t border-slate-700/60 pt-4 mt-6">
+                Diseñado para la formación docente en Metodologías Activas e Inteligencia Artificial Educativa.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const data = {
+            buscador: {
+                titulo: "1. El Prompt de Buscador (El Síndrome de Google)",
+                categoria: "Falta de Criterio",
+                accion: "Introduce instrucciones cortas, vagas y palabras clave aisladas (*'haz un resumen del átomo'*), tratando a la IA como si fuera un motor de búsqueda tradicional.",
+                bloqueo: "Recibe respuestas sumamente genéricas, planas, teóricas o de nivel enciclopédico que no se adaptan a lo que necesita de verdad, frustrándose al pensar que la IA 'no sirve'.",
+                hack: "Técnica del Rol Dinámico: Obligar al alumno a estructurar el inicio de su prompt asignando obligatoriamente una identidad, un público objetivo y restricciones de formato antes de pedir el contenido principal.",
+                frustracion: 50, riesgo: 40, colFrustracion: "bg-amber-500", colRiesgo: "bg-yellow-500"
+            },
+            creyente: {
+                titulo: "2. El Creyente Ciego (El Sesgo de Automatización)",
+                categoria: "Falta de Criterio",
+                accion: "Copia, asimila y entrega el texto o código íntegro generado por la IA sin realizar contraste de fuentes, asumiendo que la elocuencia de redacción es sinónimo de verdad absoluta.",
+                bloqueo: "Cuando el docente detecta datos completamente inventados (alucinaciones), sesgos conceptuales graves o anacronismos flagrantes que el alumno es incapaz de justificar o defender.",
+                hack: "El Detective de Alucinaciones: Diseñar una actividad donde se les entrega un texto generado por IA con 3 errores conceptuales sutiles. Su tarea es localizarlos y corregirlos usando el libro de texto o fuentes oficiales.",
+                frustracion: 80, riesgo: 85, colFrustracion: "bg-orange-500", colRiesgo: "bg-red-500"
+            },
+            saturado: {
+                titulo: "3. El Saturado Cognitivo (Sobrecarga Informativa)",
+                categoria: "Falta de Criterio",
+                accion: "Solicita explicaciones sobre temas complejos y se encuentra de golpe con respuestas kilométricas plagadas de viñetas, estructuras densas y tecnicismos elevados.",
+                bloqueo: "Sufre parálisis por sobrecarga cognitiva. Al no poseer aún la madurez de comprensión lectora para podar, filtrar o sintetizar el output de la IA, se abruma y descarta la lectura por completo.",
+                hack: "El Filtro de Restricción Inicial: Enseñar de forma sistemática a limitar los formatos de salida directamente en el prompt base (ej: *'Explícame este concepto en solo dos párrafos de máximo 4 líneas cada uno y usa analogías sencillas'*).",
+                frustracion: 95, riesgo: 60, colFrustracion: "bg-red-500", colRiesgo: "bg-amber-500"
+            },
+            copia: {
+                titulo: "4. El Copia-Pega Avanzado (La Evasión de la Tarea)",
+                categoria: "Atajos de Proceso",
+                accion: "Delega las fases iniciales del esfuerzo mental (estructuras, resúmenes, lluvia de ideas). Le pide a la IA que redacte todo y luego aplica ligeros cambios de sinónimos para burlar detectores de plagio.",
+                bloqueo: "En fases de evaluación analógica, exposiciones orales o preguntas imprevistas en clase, quedando al descubierto que no ha asimilado ni procesado la información intermedia.",
+                hack: "Evaluación del Historial (Proceso > Producto): Modificar el sistema de calificación. No evaluar el documento final entregado, sino exigir y evaluar el 'diálogo de prompts' mantenido con la IA para ver cómo guió y corrigió a la máquina.",
+                frustracion: 30, riesgo: 95, colFrustracion: "bg-emerald-500", colRiesgo: "bg-rose-600"
+            },
+            competencia: {
+                titulo: "5. La Ilusión de Competencia (Acceso frente a Saber)",
+                categoria: "Atajos de Proceso",
+                accion: "Estudia materias prácticas (Matemáticas, Física y Química) limitándose a mirar de forma pasiva cómo la IA resuelve los problemas paso a paso en la pantalla, asintiendo al leer la explicación.",
+                bloqueo: "Frente a la hoja en blanco en un examen analógico. Sufre un bloqueo total porque confundió la claridad explicativa de la IA con su propia capacidad de ejecución procedimental autónoma.",
+                hack: "El Alumno Profesor: Cambiar el rol en el prompt. El alumno debe configurar la IA con este comando: *'Actúa como un estudiante que no entiende este tema y hazme preguntas paso a paso; yo te guiaré e iré resolviendo el problema'*.",
+                frustracion: 85, riesgo: 90, colFrustracion: "bg-orange-500", colRiesgo: "bg-rose-600"
+            },
+            progreso: {
+                titulo: "6. El Espejismo del Progreso (Procrastinación Productiva)",
+                categoria: "Atajos de Proceso",
+                accion: "Invierte horas de clase refinando minuciosamente aspectos estéticos secundarios: el estilo de las imágenes generadas, el tono exacto del texto o variaciones infinitas de la misma estructura base.",
+                bloqueo: "Al acabar la sesión de trabajo. El alumno termina con un desgaste mental elevado y la falsa sensación de haber avanzado mucho, pero el núcleo conceptual y el aprendizaje real siguen vacíos.",
+                hack: "Mecánica de Time-Boxing en Aula: Acotar por contrato pedagógico el tiempo de uso de herramientas generativas (ej: máximo 15 minutos al inicio para ideación). Una vez cumplido el tiempo, la pestaña de la IA se cierra obligatoriamente.",
+                frustracion: 75, riesgo: 70, colFrustracion: "bg-amber-500", colRiesgo: "bg-orange-500"
+            },
+            estilo: {
+                titulo: "7. La Homogeneización Estilística (La Pérdida de Voz)",
+                categoria: "Atajos de Proceso",
+                accion: "Automatiza la redacción de todas sus reflexiones, diarios de aprendizaje o informes de laboratorio, adoptando el estilo estándar de los Modelos de Lenguaje.",
+                bloqueo: "Cuando el docente rechaza los trabajos no por plagio directo, sino por falta de personalidad y abuso de clichés (*'Es crucial destacar'*, *'En resumen, el equilibrio es clave'*), generando un aplanamiento lingüístico.",
+                hack: "El Contrapeso Anecdótico: Exigir por rúbrica que apartados clave (conclusiones o hipótesis) incluyan de forma obligatoria experiencias personales o analogías de su entorno cercano que la IA no puede inventar con autenticidad.",
+                frustracion: 40, riesgo: 80, colFrustracion: "bg-yellow-500", colRiesgo: "bg-orange-500"
+            },
+            complacencia: {
+                titulo: "8. El Sesgo de Complacencia (El Eco Digital)",
+                categoria: "Atajos de Proceso",
+                accion: "Formula preguntas tendenciosas a la IA destinadas exclusivamente a validar una intuición previa, hipótesis errónea o prejuicio personal (ej: *'¿Por qué mi teoría de que este elemento es X es correcta?'*).",
+                bloqueo: "Dado que las IA están entrenadas para ser serviles y complacientes, le dan la razón construyendo argumentos falsos pero persuasivos, provocando que el alumno base todo su proyecto en un error monumental.",
+                hack: "El Prompt del Abogado del Diablo: Enseñar como paso obligatorio el contraste forzado: *'Analiza la hipótesis que te voy a proponer. Actúa como un científico escéptico y crítico, busca sus fallas conceptuales y destrúyela con datos'**.",
+                frustracion: 65, riesgo: 75, colFrustracion: "bg-amber-500", colRiesgo: "bg-orange-500"
+            }
+        };
+
+        function updateWidget() {
+            const selected = document.getElementById("perfilSelect").value;
+            const item = data[selected];
+
+            document.getElementById("txtTitulo").innerText = item.titulo;
+            document.getElementById("badgeCategoria").innerText = item.categoria;
+            document.getElementById("txtAccion").innerText = item.accion;
+            document.getElementById("txtBloqueo").innerText = item.bloqueo;
+            document.getElementById("txtHack").innerText = item.hack;
+
+            document.getElementById("lblFrustracion").innerText = item.frustracion + "%";
+            document.getElementById("lblRiesgo").innerText = item.riesgo + "%";
+
+            const barF = document.getElementById("barFrustracion");
+            barF.style.width = item.frustracion + "%";
+            barF.className = "h-2 rounded-full transition-all duration-500 " + item.colFrustracion;
+
+            const barR = document.getElementById("barRiesgo");
+            barR.style.width = item.riesgo + "%";
+            barR.className = "h-2 rounded-full transition-all duration-500 " + item.colRiesgo;
+        }
+
+        // Inicialización por defecto
+        updateWidget();
+    </script>
+</body>
+</html>
